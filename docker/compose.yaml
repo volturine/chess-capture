@@ -1,0 +1,21 @@
+# Local build-and-run stack. The deployment stack lives in ../deployments/chess-capture.
+#
+#   docker compose --project-directory . -f docker/compose.yaml up -d --build
+
+name: chess-capture-local
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: chess-capture:local
+    restart: unless-stopped
+    init: true
+    ports:
+      - '${CHESS_CAPTURE_PORT:-3700}:8080'
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true

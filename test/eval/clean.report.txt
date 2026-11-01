@@ -1,0 +1,1 @@
+clean frames 349: worst/median residual p50 15.0 p95 49.4 p99 92.3 max 170.2; worst-square rms colour error p50 37.1 p95 51.9 p99 58.1 max 69.1

@@ -1,0 +1,1 @@
+images 636 (test,val): found 636, within half a square 636 (100.0%); error median 0.13 p90 0.15 squares; a1 right 486 (76.4%); time median 364.06 ms

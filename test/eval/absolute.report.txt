@@ -1,0 +1,1 @@
+positions 1336: true position fits best 1313 (98.3%); rival/true residual ratio p5 1.04 p50 1.50

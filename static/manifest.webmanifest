@@ -1,0 +1,16 @@
+{
+	"name": "Chess Capture",
+	"short_name": "Chess Capture",
+	"description": "Point a camera at a chess board and log the game as PGN with a snapshot per move.",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"orientation": "any",
+	"background_color": "#131210",
+	"theme_color": "#131210",
+	"icons": [
+		{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+		{ "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}

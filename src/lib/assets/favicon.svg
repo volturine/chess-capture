@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+	<title>Chess Capture</title>
+	<clipPath id="board"><rect x="2" y="2" width="32" height="32" rx="1.5" /></clipPath>
+	<rect width="36" height="36" rx="6.5" fill="#fbbf24" />
+	<g clip-path="url(#board)">
+		<rect x="2" y="2" width="32" height="32" fill="#fde68a" />
+		<path fill="#2a1d02" d="M2 2h8v8H2zM18 2h8v8h-8zM10 10h8v8h-8zM26 10h8v8h-8zM2 18h8v8H2zM18 18h8v8h-8zM10 26h8v8h-8zM26 26h8v8h-8z" />
+	</g>
+</svg>

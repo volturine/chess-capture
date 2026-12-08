@@ -105,9 +105,6 @@ npm install
 npm run dev
 ```
 
-The deployed instance lives at `https://chess-capture.bee-justice.ts.net` (see `../deployments/chess-capture`;
-rebuild with `just image`, then `docker compose ... up -d` there).
-
 The dev server listens on port 3000 over HTTPS with a self-signed certificate, because browsers only
 expose the camera on secure origins. Open `https://rolands-mac-mini.bee-justice.ts.net:3000` on the
 phone and accept the certificate warning once. For a trusted certificate use `tailscale serve` instead:
@@ -117,6 +114,18 @@ tailscale serve --bg --https=443 http://127.0.0.1:3000
 ```
 
 `npm run build` produces a static site in `build/` that can be hosted anywhere with HTTPS.
+
+## Deploying to Cloudflare Workers
+
+The Cloudflare deployment is available at `https://chess-capture.kripso.workers.dev`.
+
+Run `npm ci` and then `npm run deploy` from the repository root with Wrangler authenticated to your
+Cloudflare account. The deploy command builds the app and uploads `build/` as static assets. Wrangler
+prints the HTTPS URL. Direct visits to game pages load the app through the `index.html` fallback.
+
+Games and snapshots stay in the browser storage for the address where they were recorded. The
+Cloudflare address starts with an empty library. Games recorded on the Mac mini deployment are
+available at `https://chess-capture.bee-justice.ts.net` while that deployment is running.
 
 ## Tuning
 
@@ -130,6 +139,7 @@ are missed. Snapshot width and JPEG quality control the size of stored images.
 | --------------- | ------------------------------- |
 | `npm run dev`   | HTTPS dev server on port 3000   |
 | `npm run build` | Static production build         |
+| `npm run deploy` | Build and deploy to Cloudflare Workers |
 | `npm run check` | svelte-check / TypeScript       |
 | `npm test`      | Vitest unit tests (including side-view move reading), plus board detection on 10 real photos within half a square |
 | `npm run eval`  | Benchmarks on downloaded real photos and videos (see `test/eval/README.md`) |
